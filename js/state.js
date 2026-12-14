@@ -94,7 +94,7 @@ async function resetAllPreferences() {
   view = "folder";
   persist();
   render();
-  showStatus("RadLit was reset to its original defaults.");
+  showStatus("RadWatch was reset to its original defaults.");
 }
 
 async function initializeState() {
@@ -105,7 +105,7 @@ async function initializeState() {
     if (currentData) stored = JSON.parse(currentData);
     else if (legacyData) stored = JSON.parse(legacyData);
   } catch (error) {
-    console.warn("RadLit could not read saved preferences; loading defaults.", error);
+    console.warn("RadWatch could not read saved preferences; loading defaults.", error);
   }
 
   if (stored) {
@@ -124,7 +124,7 @@ async function initializeState() {
       active = state.folders[0]?.id || null;
       return;
     } catch (error) {
-      console.warn("Saved RadLit preferences were invalid; loading defaults.", error);
+      console.warn("Saved RadWatch preferences were invalid; loading defaults.", error);
     }
   }
 
@@ -133,7 +133,7 @@ async function initializeState() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state = normalizePreferences(await response.json());
   } catch (error) {
-    console.warn("RadLit could not load preferences.json; using built-in defaults.", error);
+    console.warn("RadWatch could not load preferences.json; using built-in defaults.", error);
     state = normalizePreferences({ folders: [{ ...defaultFolder(), id: "default-neuroradiology", kind: "default" }], bookmarks: {} });
   }
 
@@ -153,6 +153,6 @@ function persist() {
     }));
   } catch (error) {
     showStatus("Could not save preferences. Browser storage may be full or unavailable.", true);
-    console.error("RadLit preferences could not be saved.", error);
+    console.error("RadWatch preferences could not be saved.", error);
   }
 }

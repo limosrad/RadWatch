@@ -195,7 +195,7 @@ async function search() {
 
       const continueOnPubMed = window.confirm(
         `PubMed found ${totalCount.toLocaleString()} matching records.\n\n` +
-        `RadLit can retrieve only the first 1,000 candidates for classification.\n\n` +
+        `RadWatch can retrieve only the first 1,000 candidates for classification.\n\n` +
         `To access the complete search, continue on PubMed.\n\n` +
         `SEARCH STRING:\n${q}\n\n` +
         `Press OK to continue on PubMed.\n` +
@@ -208,7 +208,7 @@ async function search() {
 
       showStatus(
         continueOnPubMed
-          ? "Opened the complete search in PubMed. You can narrow your criteria and search again in RadLit."
+          ? "Opened the complete search in PubMed. You can narrow your criteria and search again in RadWatch."
           : "Search cancelled. Narrow your criteria and try again."
       );
 

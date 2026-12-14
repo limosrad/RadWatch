@@ -25,7 +25,7 @@ A network connection is required for PubMed and OpenAlex requests.
 
 ## Data and privacy
 
-The starter folder configuration is defined in `preferences.json`. On first launch, RadLit loads it and saves a working copy in browser local storage. Subsequent folder and bookmark changes are saved locally; they do not modify the starter JSON file. Data is not synchronised between devices. Use **Export preferences** before clearing browser data or moving to another browser. Existing installations using `radlit_v1` are migrated automatically.
+The starter folder configuration is defined in `preferences.json`. On first launch, RadWatch loads it and saves a working copy in browser local storage. Subsequent folder and bookmark changes are saved locally; they do not modify the starter JSON file. Data is not synchronised between devices. Use **Export preferences** before clearing browser data or moving to another browser. Existing installations using `radlit_v1` are migrated automatically.
 
 ## Important limitations
 
@@ -57,7 +57,7 @@ The JavaScript files are loaded as ordered classic scripts so this first refacto
 
 ## Article classification
 
-RadLit assigns one primary category using PubMed publication types first, then conservative title/abstract clues:
+RadWatch assigns one primary category using PubMed publication types first, then conservative title/abstract clues:
 
 - Narrative Review
 - Systematic Review / Meta-analysis
@@ -91,7 +91,7 @@ Use **Manage folders** in the sidebar to manage the folder collection in one pla
 
 ## Journal management
 
-RadLit includes a built-in journal catalogue and supports user-managed custom journals. Open **Manage journals** in the sidebar to search the catalogue, add a custom journal by title and ISSN, edit custom entries, or remove them. ISSNs are validated using the ISSN check digit. Custom journals are included in preference exports and restored by preference imports.
+RadWatch includes a built-in journal catalogue and supports user-managed custom journals. Open **Manage journals** in the sidebar to search the catalogue, add a custom journal by title and ISSN, edit custom entries, or remove them. ISSNs are validated using the ISSN check digit. Custom journals are included in preference exports and restored by preference imports.
 
 Custom journals use PubMed's ISSN search field (`[IS]`). Removing a custom journal also removes it from folder journal selections; saved articles and bookmarks are not affected. Built-in catalogue entries remain read-only.
 
@@ -100,7 +100,7 @@ Custom journals use PubMed's ISSN search field (`[IS]`). Removing a custom journ
 
 - Article abstracts are hidden in result cards and open in a dedicated preview dialog.
 - Search results and bookmarks are paginated at 25 articles per page.
-- The result display cap is a numeric setting from 1 to 1,000; 1,000 displays all classified articles retrieved by RadLit.
+- The result display cap is a numeric setting from 1 to 1,000; 1,000 displays all classified articles retrieved by RadWatch.
 - PubMed candidate retrieval is capped at 1,000 records.
 - A floating Back to Top control appears after scrolling.
 - The Search PubMed action is hidden in the Bookmarks view.

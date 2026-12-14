@@ -222,7 +222,7 @@ function openFolder(edit = false) {
 function deleteCurrentFolder(){
   const folder=current();
   if(!folder)return;
-  if(state.folders.length<=1){showStatus("RadLit must retain at least one folder. Create another folder before deleting this one.",true);return;}
+  if(state.folders.length<=1){showStatus("RadWatch must retain at least one folder. Create another folder before deleting this one.",true);return;}
   if(!confirm(`Delete the folder “${folder.name}”? This will not delete bookmarks or saved articles.`))return;
   state.folders=state.folders.filter(item=>item.id!==folder.id);
   active=state.folders[0]?.id||null;
@@ -339,7 +339,7 @@ function addManagedFolder() {
 function deleteManagedFolder() {
   const folder = state.folders.find(item => item.id === managerFolderId);
   if (!folder) return;
-  if (state.folders.length <= 1) { showStatus("RadLit must retain at least one folder.", true); return; }
+  if (state.folders.length <= 1) { showStatus("RadWatch must retain at least one folder.", true); return; }
   if (!confirm(`Delete “${folder.name}”? This will not delete bookmarks or saved articles.`)) return;
   state.folders = state.folders.filter(item => item.id !== folder.id);
   if (active === folder.id) active = state.folders[0]?.id || null;

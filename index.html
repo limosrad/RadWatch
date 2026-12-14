@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RadLit — Radiology Literature Explorer</title>
+<title>RadWatch — Radiology Literature Watch</title>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header><div><h1>◈ RadLit</h1><small>Radiology literature explorer</small></div><div style="display:flex;align-items:center;gap:12px"><button id="themeToggle" class="ghost" style="color:white;border-color:#52617b;background:#233452">☾ Dark mode</button><small id="storageLabel">Private · saved in this browser</small></div></header>
+<header><div><h1>◈ RadWatch</h1><small>Radiology literature watcher</small></div><div style="display:flex;align-items:center;gap:12px"><button id="themeToggle" class="ghost" style="color:white;border-color:#52617b;background:#233452">☾ Dark mode</button><small id="storageLabel">Private · saved in this browser</small></div></header>
 <div class="app">
 <button id="mobileSidebarToggle" class="mobile-sidebar-toggle" type="button" aria-expanded="false" aria-controls="appSidebar">☰ Library &amp; settings</button>
 <aside id="appSidebar">
@@ -81,7 +81,7 @@
         <div class="display-limit-field">
           <label for="resultLimit">Maximum articles to display after classification</label>
           <input id="resultLimit" type="number" min="1" max="1000" step="1" value="50" inputmode="numeric">
-          <small class="tiny muted">Enter 1–1000. Use 1000 to display all classified results retrieved by RadLit.</small>
+          <small class="tiny muted">Enter 1–1000. Use 1000 to display all classified results retrieved by RadWatch.</small>
         </div>
         <div class="display-limit-action">
           <button id="saveCriteria" class="primary">Save criteria</button>
@@ -104,7 +104,7 @@
 </div>
 
 <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
-<footer>RadLit prototype · PubMed records and abstracts are retrieved live. Personal settings are stored locally in this browser.</footer>
+<footer>RadWatch prototype · PubMed records and abstracts are retrieved live. Personal settings are stored locally in this browser.</footer>
 
   <dialog id="folderManagerDialog" class="manager-dialog">
     <div class="row manager-heading"><div><h2>Manage folders</h2><p class="muted tiny">Organise folders and edit their search settings.</p></div><button type="button" class="ghost" id="closeFolderManager" aria-label="Close">✕</button></div>
@@ -139,7 +139,7 @@
   </dialog>
 
   <dialog id="journalManagerDialog" class="manager-dialog journal-manager-dialog">
-    <div class="row manager-heading"><div><h2>Manage journals</h2><p class="muted tiny">Add journals to RadLit using their print or electronic ISSN. Custom journals are available in every folder.</p></div><button type="button" class="ghost" id="closeJournalManager" aria-label="Close">✕</button></div>
+    <div class="row manager-heading"><div><h2>Manage journals</h2><p class="muted tiny">Add journals to RadWatch using their print or electronic ISSN. Custom journals are available in every folder.</p></div><button type="button" class="ghost" id="closeJournalManager" aria-label="Close">✕</button></div>
     <div class="journal-manager-layout">
       <section class="manager-list-panel">
         <div class="row"><strong>Journal catalogue</strong><span id="journalCount" class="tiny muted"></span></div>
@@ -151,7 +151,7 @@
         <form id="customJournalForm">
           <label for="customJournalName">Journal title</label><input id="customJournalName" type="text" maxlength="160" required placeholder="e.g. Journal of Neuroradiology">
           <label for="customJournalIssn">ISSN</label><input id="customJournalIssn" type="text" maxlength="9" required placeholder="1234-5679" pattern="[0-9]{4}-[0-9]{3}[0-9Xx]">
-          <p class="tiny muted">Enter the journal's ISSN in 0000-0000 format. RadLit uses it to construct the PubMed journal search.</p>
+          <p class="tiny muted">Enter the journal's ISSN in 0000-0000 format. RadWatch uses it to construct the PubMed journal search.</p>
           <div class="manager-footer"><button type="button" id="cancelJournalEdit">Clear</button><button type="submit" class="primary" id="saveCustomJournal">Add journal</button></div>
         </form>
         <p class="tiny muted">Built-in journals cannot be edited or deleted here. Custom journals can be renamed or removed. Removing a journal also removes its ISSN from folder selections, but never affects bookmarks.</p>

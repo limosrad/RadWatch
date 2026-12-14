@@ -5,14 +5,14 @@ $("searchBtn").onclick=search;
 $("toggleCriteria").onclick=()=>{$("criteriaBody").classList.toggle("hidden");$("toggleCriteria").textContent=$("criteriaBody").classList.contains("hidden")?"Show":"Hide"};
 $("bookmarksView").onclick=()=>{view="bookmarks";currentPage=1;render()};
 $("allView").onclick=()=>{view="all";currentPage=1;render()};
-$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({schemaVersion:1,folders:state.folders,bookmarks:state.bookmarks,customJournals:state.customJournals||[],openAccessLookup:state.openAccessLookup===true,excludePaidArticles:state.excludePaidArticles===true},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="radlit-preferences.json";a.click();URL.revokeObjectURL(a.href)};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({schemaVersion:1,folders:state.folders,bookmarks:state.bookmarks,customJournals:state.customJournals||[],openAccessLookup:state.openAccessLookup===true,excludePaidArticles:state.excludePaidArticles===true},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="radwatch-preferences.json";a.click();URL.revokeObjectURL(a.href)};
 $("importData").onclick=()=>$("importFile").click();
 $("restoreDefaults").onclick=async()=>{
  if(!confirm("Restore the original default folders? Your user-created folders and all bookmarks will be preserved."))return;
  try{await restoreDefaultFolders()}catch(error){showStatus("Could not load default preferences.json.",true);console.error(error)}
 };
 $("resetAll").onclick=async()=>{
- if(!confirm("Completely reset RadLit? This will delete all user-created folders and bookmarks from this browser. This cannot be undone unless you have exported a backup."))return;
+ if(!confirm("Completely reset RadWatch? This will delete all user-created folders and bookmarks from this browser. This cannot be undone unless you have exported a backup."))return;
  try{await resetAllPreferences()}catch(error){showStatus("Could not load default preferences.json.",true);console.error(error)}
 };
 $("importFile").onchange=async e=>{

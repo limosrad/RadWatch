@@ -1,6 +1,6 @@
 
 /*
- * RadLit article classification.
+ * RadWatch article classification.
  *
  * Uses PubMed publication types first, then title/abstract evidence.
  * Society Guidelines includes formal consensus documents and
