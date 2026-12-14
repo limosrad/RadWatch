@@ -1,4 +1,4 @@
-# RadLit — Radiology Literature Explorer
+# RadWatch — Radiology Literature Explorer
 
 A personal, browser-based radiology literature discovery prototype.
 
