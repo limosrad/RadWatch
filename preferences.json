@@ -2,17 +2,33 @@
   "schemaVersion": 1,
   "folders": [
     {
-      "name": "Neuroradiology",
+      "id": "by4uctnb",
+      "kind": "user",
+      "name": "Narrative Reviews (last month)",
       "types": [
-        "Original Research",
-        "Narrative Review",
-        "Systematic Review / Meta-analysis",
-        "Pictorial Review"
+        "Narrative Review"
       ],
       "journals": [
+        "2366-004X",
+        "1076-6332",
+        "0361-803X",
         "0195-6108",
+        "0009-9260",
+        "1619-7070",
+        "0938-7994",
+        "1869-4101",
+        "1053-1807",
+        "0161-5505",
+        "0883-5993",
+        "1557-9786",
+        "0301-0449",
+        "0271-5333",
         "0033-8419",
-        "0938-7994"
+        "1557-8275",
+        "2638-6100",
+        "2638-6135",
+        "2638-616X",
+        "0364-2348"
       ],
       "range": "30",
       "from": "",
@@ -20,11 +36,85 @@
       "sort": "date",
       "include": "",
       "exclude": "",
-      "limit": "50",
-      "id": "default-neuroradiology",
-      "kind": "default"
+      "limit": "150"
+    },
+    {
+      "id": "iaywdf2k",
+      "kind": "user",
+      "name": "Society guidelines (last month)",
+      "types": [
+        "Society Guidelines"
+      ],
+      "journals": [
+        "2366-004X",
+        "1076-6332",
+        "0361-803X",
+        "0195-6108",
+        "0009-9260",
+        "1619-7070",
+        "0938-7994",
+        "1869-4101",
+        "1053-1807",
+        "0161-5505",
+        "0883-5993",
+        "1557-9786",
+        "0301-0449",
+        "0271-5333",
+        "0033-8419",
+        "1557-8275",
+        "2638-6100",
+        "2638-6135",
+        "2638-616X",
+        "0364-2348"
+      ],
+      "range": "30",
+      "from": "",
+      "to": "",
+      "sort": "date",
+      "include": "",
+      "exclude": "",
+      "limit": "100"
+    },
+    {
+      "id": "ivl2sclr",
+      "kind": "user",
+      "name": "Case reports (last month)",
+      "types": [
+        "Case Report / Case Series"
+      ],
+      "journals": [
+        "2366-004X",
+        "1076-6332",
+        "0361-803X",
+        "0195-6108",
+        "0009-9260",
+        "1619-7070",
+        "0938-7994",
+        "1869-4101",
+        "1053-1807",
+        "0161-5505",
+        "0883-5993",
+        "1557-9786",
+        "0301-0449",
+        "0271-5333",
+        "0033-8419",
+        "1557-8275",
+        "2638-6100",
+        "2638-6135",
+        "2638-616X",
+        "0364-2348"
+      ],
+      "range": "30",
+      "from": "",
+      "to": "",
+      "sort": "date",
+      "include": "",
+      "exclude": "",
+      "limit": "100"
     }
   ],
   "bookmarks": {},
-  "customJournals": []
+  "customJournals": [],
+  "openAccessLookup": false,
+  "excludePaidArticles": false
 }
