@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "folders": [
+    {
+      "name": "Neuroradiology",
+      "types": [
+        "Original Research",
+        "Narrative Review",
+        "Systematic Review / Meta-analysis",
+        "Pictorial Review"
+      ],
+      "journals": [
+        "0195-6108",
+        "0033-8419",
+        "0938-7994"
+      ],
+      "range": "30",
+      "from": "",
+      "to": "",
+      "sort": "date",
+      "include": "",
+      "exclude": "",
+      "limit": "50",
+      "id": "default-neuroradiology",
+      "kind": "default"
+    }
+  ],
+  "bookmarks": {},
+  "customJournals": []
+}

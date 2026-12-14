@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadLit — Radiology Literature Explorer</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><div><h1>◈ RadLit</h1><small>Radiology literature explorer</small></div><div style="display:flex;align-items:center;gap:12px"><button id="themeToggle" class="ghost" style="color:white;border-color:#52617b;background:#233452">☾ Dark mode</button><small id="storageLabel">Private · saved in this browser</small></div></header>
+<div class="app">
+<button id="mobileSidebarToggle" class="mobile-sidebar-toggle" type="button" aria-expanded="false" aria-controls="appSidebar">☰ Library &amp; settings</button>
+<aside id="appSidebar">
+  <div class="side-label">Library</div>
+  <div class="folder-list" id="folderList"></div>
+  <div class="side-actions"><button class="primary" id="addFolder">＋ Folder</button><button id="editFolder">Edit</button><button id="deleteFolder" class="danger" title="Delete selected folder">Delete</button></div>
+  <button class="folder-manager-launch" id="manageFolders">⚙ Manage folders</button>
+  <button class="folder-manager-launch" id="manageJournals">▤ Manage journals</button>
+  <div class="side-label" style="margin-top:25px">Personal library</div>
+  <button class="folder" id="bookmarksView">▣ Bookmarks</button>
+  <button class="folder" id="allView">⌕ All results</button>
+  <div class="side-label" style="margin-top:25px">Data</div>
+  <button class="folder" id="exportData">⇩ Export preferences</button>
+  <button class="folder" id="importData">⇧ Import preferences</button>
+  <button class="folder" id="restoreDefaults">↺ Restore default folders</button>
+  <button class="folder" id="resetAll">⚠ Reset all preferences</button>
+  <input type="file" id="importFile" accept="application/json" class="hidden">
+</aside>
+<main class="main">
+  <div class="row"><div><h2 id="pageTitle">Neuroradiology</h2><p class="sub" id="pageSub">Articles matching this folder's criteria</p></div><button id="searchBtn" class="primary">Search PubMed ↗</button></div>
+  <section class="panel" id="criteriaPanel">
+    <div class="row"><strong>Search criteria</strong><button class="ghost tiny" id="toggleCriteria">Hide</button></div>
+    <div id="criteriaBody">
+      <div class="filters" style="margin-top:14px">
+        <div><label>Publication date</label><select id="dateRange"><option value="7">Within 1 week</option><option value="30" selected>Within 1 month</option><option value="365">Within 1 year</option><option value="custom">Custom range</option></select></div>
+        <div><label>Sort order</label><select id="sortOrder"><option value="date">Latest first</option><option value="cites">Most cited first (OpenAlex)</option></select></div>
+        <div><label>From</label><input type="date" id="dateFrom" disabled></div>
+        <div><label>To</label><input type="date" id="dateTo" disabled></div>
+      </div>
+      
+
+      <div style="margin-top:14px">
+        <div class="selection-heading">
+          <label>Article types · unified categories</label>
+          <div class="selection-actions">
+            <button type="button" class="tiny" id="typeSelectAll">Select all</button>
+            <button type="button" class="tiny" id="typeClearAll">Clear all</button>
+          </div>
+        </div>
+        <div class="checkgrid" id="typeOptions"></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="selection-heading">
+          <label>Journals</label>
+          <div class="selection-actions">
+            <button type="button" class="tiny" id="journalSelectAll">Select all</button>
+            <button type="button" class="tiny" id="journalClearAll">Clear all</button>
+          </div>
+        </div>
+        <div class="checkgrid" id="journalOptions"></div>
+      </div>
+
+      <div class="oa-lookup-setting">
+        <div class="oa-setting-option">
+          <label class="oa-lookup-toggle" for="openAccessLookup">
+            <input id="openAccessLookup" type="checkbox">
+            <span><strong>Check open-access status</strong><small>Fetch OA metadata from Europe PMC.</small></span>
+          </label>
+          <p class="tiny muted oa-lookup-warning">Adds network requests and may slow searches. Off = status shown as Unknown.</p>
+        </div>
+        <div class="oa-setting-option oa-setting-exclude">
+          <label class="oa-lookup-toggle" for="excludePaidArticles">
+            <input id="excludePaidArticles" type="checkbox" disabled>
+            <span><strong>Exclude paid articles</strong><small>Hide articles confirmed as not open access.</small></span>
+          </label>
+          <p class="tiny muted oa-lookup-warning">Requires OA checking. Unknown records are kept, including lookup failures.</p>
+        </div>
+      </div>
+
+      <div class="display-limit-row">
+        <div class="display-limit-field">
+          <label for="resultLimit">Maximum articles to display after classification</label>
+          <input id="resultLimit" type="number" min="1" max="1000" step="1" value="50" inputmode="numeric">
+          <small class="tiny muted">Enter 1–1000. Use 1000 to display all classified results retrieved by RadLit.</small>
+        </div>
+        <div class="display-limit-action">
+          <button id="saveCriteria" class="primary">Save criteria</button>
+        </div>
+      </div>
+
+      <p class="tiny muted">New records may not have final PubMed publication-type indexing yet. Classification is inferred from PubMed metadata and title/abstract cues; uncertain records remain “Other / unclassified”.</p>
+    </div>
+  </section>
+  <div id="bookmarkTools" class="bookmark-tools hidden">
+    <div><label for="bookmarkSearch">Search bookmarks</label><input id="bookmarkSearch" type="search" placeholder="Title, author, journal, PMID, note or tag…"></div>
+    <div><label for="bookmarkTagFilter">Filter by tag</label><select id="bookmarkTagFilter"><option value="">All tags</option></select></div>
+    <button id="clearBookmarkFilters" type="button">Clear filters</button>
+    <button id="refreshBookmarkOA" type="button" class="primary" title="Check Europe PMC for bookmarks with unknown access status">Refresh OA status</button>
+  </div>
+  <div class="row"><div id="resultSummary" class="muted tiny">Choose a folder and search PubMed.</div><div class="tiny muted" id="updatedAt"></div></div>
+  <div id="status" class="status hidden"></div>
+  <div id="results"></div>
+</main>
+</div>
+
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<footer>RadLit prototype · PubMed records and abstracts are retrieved live. Personal settings are stored locally in this browser.</footer>
+
+  <dialog id="folderManagerDialog" class="manager-dialog">
+    <div class="row manager-heading"><div><h2>Manage folders</h2><p class="muted tiny">Organise folders and edit their search settings.</p></div><button type="button" class="ghost" id="closeFolderManager" aria-label="Close">✕</button></div>
+    <div class="manager-layout">
+      <section class="manager-list-panel">
+        <div class="row"><strong>Folders</strong><button type="button" class="tiny" id="managerAddFolder">＋ Add</button></div>
+        <div id="managerFolderList" class="manager-folder-list"></div>
+        <p class="tiny muted">Use the arrows to change folder order.</p>
+      </section>
+      <section class="manager-editor">
+        <div class="row"><strong>Folder settings</strong><span id="managerFolderKind" class="tiny muted"></span></div>
+        <label for="managerFolderName">Folder name</label>
+        <input id="managerFolderName" type="text" maxlength="50" required>
+        <div class="filters manager-filters">
+          <div><label for="managerDateRange">Publication date</label><select id="managerDateRange"><option value="7">Within 1 week</option><option value="30">Within 1 month</option><option value="365">Within 1 year</option><option value="custom">Custom range</option></select></div>
+          <div><label for="managerSortOrder">Sort order</label><select id="managerSortOrder"><option value="date">Latest first</option><option value="cites">Most cited first (OpenAlex)</option></select></div>
+          <div><label for="managerDateFrom">From</label><input type="date" id="managerDateFrom"></div>
+          <div><label for="managerDateTo">To</label><input type="date" id="managerDateTo"></div>
+          <div><label for="managerResultLimit">Maximum articles to display</label><input id="managerResultLimit" type="number" min="1" max="1000" step="1" value="50" inputmode="numeric"></div>
+        </div>
+        <div class="manager-section">
+          <div class="selection-heading"><label>Article types</label><div class="selection-actions"><button type="button" class="tiny" id="managerTypesAll">Select all</button><button type="button" class="tiny" id="managerTypesNone">Clear</button></div></div>
+          <div class="checkgrid manager-checkgrid" id="managerTypeOptions"></div>
+        </div>
+        <div class="manager-section">
+          <div class="selection-heading"><label>Journals</label><div class="selection-actions"><button type="button" class="tiny" id="managerJournalsAll">Select all</button><button type="button" class="tiny" id="managerJournalsNone">Clear</button></div></div>
+          <div class="checkgrid manager-checkgrid" id="managerJournalOptions"></div>
+        </div>
+        <div class="manager-footer"><button type="button" id="managerDeleteFolder" class="danger">Delete folder</button><button type="button" class="primary" id="managerSaveFolder">Save folder settings</button></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="journalManagerDialog" class="manager-dialog journal-manager-dialog">
+    <div class="row manager-heading"><div><h2>Manage journals</h2><p class="muted tiny">Add journals to RadLit using their print or electronic ISSN. Custom journals are available in every folder.</p></div><button type="button" class="ghost" id="closeJournalManager" aria-label="Close">✕</button></div>
+    <div class="journal-manager-layout">
+      <section class="manager-list-panel">
+        <div class="row"><strong>Journal catalogue</strong><span id="journalCount" class="tiny muted"></span></div>
+        <input id="journalCatalogueSearch" type="search" placeholder="Find a journal…" aria-label="Find a journal" style="width:100%;margin-top:10px">
+        <div id="journalCatalogueList" class="journal-catalogue-list"></div>
+      </section>
+      <section class="manager-editor">
+        <h3 id="journalFormHeading">Add a custom journal</h3>
+        <form id="customJournalForm">
+          <label for="customJournalName">Journal title</label><input id="customJournalName" type="text" maxlength="160" required placeholder="e.g. Journal of Neuroradiology">
+          <label for="customJournalIssn">ISSN</label><input id="customJournalIssn" type="text" maxlength="9" required placeholder="1234-5679" pattern="[0-9]{4}-[0-9]{3}[0-9Xx]">
+          <p class="tiny muted">Enter the journal's ISSN in 0000-0000 format. RadLit uses it to construct the PubMed journal search.</p>
+          <div class="manager-footer"><button type="button" id="cancelJournalEdit">Clear</button><button type="submit" class="primary" id="saveCustomJournal">Add journal</button></div>
+        </form>
+        <p class="tiny muted">Built-in journals cannot be edited or deleted here. Custom journals can be renamed or removed. Removing a journal also removes its ISSN from folder selections, but never affects bookmarks.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="folderDialog">
+    <form method="dialog" id="folderForm">
+      <h2 style="font-size:20px;margin-bottom:14px">Folder settings</h2>
+      <label>Folder name</label>
+      <input id="folderName" type="text" maxlength="50" required placeholder="e.g. Emergency Radiology">
+      <div class="modal-actions"><button value="cancel">Cancel</button><button class="primary" id="folderSave" value="save">Save folder</button></div>
+      </form>
+  </dialog>
+  <dialog id="abstractDialog" class="abstract-dialog">
+    <div class="row manager-heading">
+      <div><h2 id="abstractTitle">Abstract preview</h2><p id="abstractMeta" class="tiny muted"></p></div>
+      <button type="button" class="ghost" id="closeAbstract" aria-label="Close abstract preview">✕</button>
+    </div>
+    <div id="abstractMetadata" class="abstract-metadata"></div>
+    <div id="abstractContent" class="abstract-preview-content"></div>
+    <div class="manager-footer">
+      <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+        <a id="abstractPubmedLink" class="button-link" href="#" target="_blank" rel="noopener">PubMed ↗</a>
+        <a id="abstractDoiLink" class="button-link hidden" href="#" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <button type="button" id="closeAbstractBottom">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="tagDialog">
+  <form method="dialog" id="tagForm">
+    <h2 style="font-size:20px;margin-bottom:14px">Save article</h2>
+    <label>Your tags (comma separated)</label><input id="articleTags" type="text" placeholder="Read later, Teaching, Research idea">
+    <label style="margin-top:12px">Personal note</label><textarea id="articleNote" rows="3" placeholder="Why is this article useful?"></textarea>
+    <div class="modal-actions"><button value="cancel">Cancel</button><button class="primary" value="save" id="tagSave">Save</button></div>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/folders.js"></script>
+<script src="js/classification.js"></script>
+<script src="js/pubmed.js"></script>
+<script src="js/bookmarks.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
