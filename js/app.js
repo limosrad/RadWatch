@@ -7,8 +7,18 @@ $("saveCriteria").onclick=()=>{
   state.folderCriteriaDefaults=state.folderCriteriaDefaults||{};
   state.folderCriteriaDefaults[folder.id]=folderCriteria(folder);
  }
+ if(folder)rememberOpeningFolderCriteria(folder);
  persist();
  showStatus("Folder criteria saved as this folder's default.");
+};
+$("resetCriteria").onclick=()=>{
+ const folder=current();
+ const openingCriteria=folder&&openingFolderCriteria[folder.id];
+ if(!folder||!openingCriteria)return;
+ Object.assign(folder,folderCriteria({...folder,...openingCriteria}));
+ persist();
+ renderCriteria();
+ showStatus("Search criteria reset to this folder's opening or last-saved settings.");
 };
 $("searchBtn").onclick=search;
 $("toggleCriteria").onclick=()=>{$("criteriaBody").classList.toggle("hidden");$("toggleCriteria").textContent=$("criteriaBody").classList.contains("hidden")?"Show":"Hide"};
@@ -35,6 +45,7 @@ $("importFile").onchange=async e=>{
    if(folder.id.startsWith("default-")||defaultNames.has(folder.name.toLowerCase()))folder.kind="default";
   });
   state=imported;
+  rememberAllOpeningFolderCriteria();
   active=state.folders[0]?.id||null;
   view="folder";
   persist();

@@ -107,7 +107,7 @@ async function search() {
         OR perspective[Title/Abstract]
       )`,
 
-      "Other / Unclassified": `(
+      "Unclassified / No Abstract": `(
         "Journal Article"[Publication Type]
       )`
     };

@@ -3,6 +3,7 @@ const LEGACY_STORAGE_KEY = "radlit_v1";
 const FOLDER_CRITERIA_FIELDS = ["types", "journals", "range", "from", "to", "sort", "include", "exclude", "limit"];
 
 let state = { folders: [], bookmarks: {}, customJournals: [], folderCriteriaDefaults: {}, openAccessLookup: false };
+let openingFolderCriteria = {};
 let active = null;
 let view = "folder";
 let articles = [];
@@ -27,7 +28,9 @@ function normalizeFolder(folder) {
     if (type === "Systematic Review" || type === "Meta-analysis") return ["Systematic Review / Meta-analysis"];
     if (type === "Guideline / Consensus") return ["Society Guidelines"];
     if (type === "Pictorial Review") return ["Narrative Review"];
-    if (["Educational Article", "Technical Note", "Letter"].includes(type)) return ["Other / Unclassified"];
+    if (type === "Other / Unclassified") return ["Unclassified / No Abstract"];
+    if (type === "Letter") return ["Editorial / Commentary"];
+    if (["Educational Article", "Technical Note"].includes(type)) return ["Unclassified / No Abstract"];
     return [type];
   });
 
@@ -56,7 +59,20 @@ function normalizeJournal(journal) {
 }
 
 function folderCriteria(folder) {
-  return Object.fromEntries(FOLDER_CRITERIA_FIELDS.map(field => [field, folder[field]]));
+  const criteria = Object.fromEntries(FOLDER_CRITERIA_FIELDS.map(field => [field, folder[field]]));
+  criteria.types = [...(folder.types || [])];
+  criteria.journals = [...(folder.journals || [])];
+  return criteria;
+}
+
+function rememberOpeningFolderCriteria(folder) {
+  openingFolderCriteria[folder.id] = folderCriteria(folder);
+}
+
+function rememberAllOpeningFolderCriteria() {
+  openingFolderCriteria = Object.fromEntries(
+    state.folders.map(folder => [folder.id, folderCriteria(folder)])
+  );
 }
 
 function normalizeFolderCriteriaDefaults(data) {
@@ -111,6 +127,7 @@ async function restoreDefaultFolders() {
   const userFolders = state.folders.filter(folder => folder.kind !== "default");
   state.folders = [...defaults.folders, ...userFolders];
   state.folderCriteriaDefaults = {};
+  rememberAllOpeningFolderCriteria();
   active = state.folders[0]?.id || null;
   view = "folder";
   persist();
@@ -121,6 +138,7 @@ async function restoreDefaultFolders() {
 async function resetAllPreferences() {
   const defaults = await loadDefaultPreferences();
   state = { ...defaults, bookmarks: {}, folderCriteriaDefaults: {} };
+  rememberAllOpeningFolderCriteria();
   active = state.folders[0]?.id || null;
   view = "folder";
   persist();
@@ -156,6 +174,7 @@ async function initializeState() {
         defaults,
         state.folderCriteriaDefaults
       );
+      rememberAllOpeningFolderCriteria();
       persist(); // Writes migrated legacy data using the current key and schema.
       active = state.folders[0]?.id || null;
       return;
@@ -171,6 +190,7 @@ async function initializeState() {
     state = normalizePreferences({ folders: [{ ...defaultFolder(), id: "default-neuroradiology", kind: "default" }], bookmarks: {} });
   }
 
+  rememberAllOpeningFolderCriteria();
   active = state.folders[0]?.id || null;
   persist();
 }

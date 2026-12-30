@@ -2,7 +2,7 @@ const themeKey="radlit_theme";
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const b=document.getElementById("themeToggle");if(b)b.textContent=theme==="dark"?"☀ Light mode":"☾ Dark mode";try{localStorage.setItem(themeKey,theme)}catch(e){}}
 let savedTheme="light";try{savedTheme=localStorage.getItem(themeKey)||"light"}catch(e){}applyTheme(savedTheme);
 document.getElementById("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-const TYPES=["Narrative Review","Systematic Review / Meta-analysis","Society Guidelines","Randomized Controlled Trial","Original Research","Case Report / Case Series","Editorial / Commentary","Other / Unclassified"];
+const TYPES=["Narrative Review","Systematic Review / Meta-analysis","Society Guidelines","Randomized Controlled Trial","Original Research","Case Report / Case Series","Editorial / Commentary","Unclassified / No Abstract"];
 const JOURNALS=[
 ["Radiology","0033-8419","0401260[jid]"],
 ["Radiology: Imaging Cancer","2638-616X","Radiol Imaging Cancer[ta]"],

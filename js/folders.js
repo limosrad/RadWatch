@@ -206,6 +206,7 @@ function openFolder(edit = false) {
       };
 
       state.folders.push(newFolder);
+      rememberOpeningFolderCriteria(newFolder);
       active = newFolder.id;
     }
 
@@ -327,6 +328,7 @@ function addManagedFolder() {
   let suffix = 2;
   while (state.folders.some(item => item.name.toLowerCase() === folder.name.toLowerCase())) folder.name = `New folder ${suffix++}`;
   state.folders.push(folder);
+  rememberOpeningFolderCriteria(folder);
   managerFolderId = folder.id;
   active = folder.id;
   view = "folder";
