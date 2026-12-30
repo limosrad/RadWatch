@@ -1,11 +1,20 @@
 $("addFolder").onclick=()=>openFolder(false);$("editFolder").onclick=()=>openFolder(true);$("deleteFolder").onclick=deleteCurrentFolder;
 $("dateRange").onchange=()=>{let c=$("dateRange").value==="custom";$("dateFrom").disabled=$("dateTo").disabled=!c};
-$("saveCriteria").onclick=()=>{captureCriteria();persist();showStatus("Folder criteria saved in this browser.");};
+$("saveCriteria").onclick=()=>{
+ captureCriteria();
+ const folder=current();
+ if(folder?.kind==="default"){
+  state.folderCriteriaDefaults=state.folderCriteriaDefaults||{};
+  state.folderCriteriaDefaults[folder.id]=folderCriteria(folder);
+ }
+ persist();
+ showStatus("Folder criteria saved as this folder's default.");
+};
 $("searchBtn").onclick=search;
 $("toggleCriteria").onclick=()=>{$("criteriaBody").classList.toggle("hidden");$("toggleCriteria").textContent=$("criteriaBody").classList.contains("hidden")?"Show":"Hide"};
 $("bookmarksView").onclick=()=>{view="bookmarks";currentPage=1;render()};
 $("allView").onclick=()=>{view="all";currentPage=1;render()};
-$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({schemaVersion:1,folders:state.folders,bookmarks:state.bookmarks,customJournals:state.customJournals||[],openAccessLookup:state.openAccessLookup===true,excludePaidArticles:state.excludePaidArticles===true},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="radwatch-preferences.json";a.click();URL.revokeObjectURL(a.href)};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({schemaVersion:1,folders:state.folders,bookmarks:state.bookmarks,customJournals:state.customJournals||[],folderCriteriaDefaults:state.folderCriteriaDefaults||{},openAccessLookup:state.openAccessLookup===true,excludePaidArticles:state.excludePaidArticles===true},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="radwatch-preferences.json";a.click();URL.revokeObjectURL(a.href)};
 $("importData").onclick=()=>$("importFile").click();
 $("restoreDefaults").onclick=async()=>{
  if(!confirm("Restore the original default folders? Your user-created folders and all bookmarks will be preserved."))return;

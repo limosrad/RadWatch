@@ -1,7 +1,8 @@
 const PREFERENCES_KEY = "radlit_preferences_v1";
 const LEGACY_STORAGE_KEY = "radlit_v1";
+const FOLDER_CRITERIA_FIELDS = ["types", "journals", "range", "from", "to", "sort", "include", "exclude", "limit"];
 
-let state = { folders: [], bookmarks: {}, customJournals: [], openAccessLookup: false };
+let state = { folders: [], bookmarks: {}, customJournals: [], folderCriteriaDefaults: {}, openAccessLookup: false };
 let active = null;
 let view = "folder";
 let articles = [];
@@ -54,6 +55,17 @@ function normalizeJournal(journal) {
   return { name, issn, journalTerm: String(journal.journalTerm || `${issn}[IS]`).trim(), kind: "custom" };
 }
 
+function folderCriteria(folder) {
+  return Object.fromEntries(FOLDER_CRITERIA_FIELDS.map(field => [field, folder[field]]));
+}
+
+function normalizeFolderCriteriaDefaults(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+  return Object.fromEntries(Object.entries(data)
+    .filter(([, criteria]) => criteria && typeof criteria === "object" && !Array.isArray(criteria))
+    .map(([id, criteria]) => [id, folderCriteria(normalizeFolder({ ...criteria, id, name: "Criteria" }))]));
+}
+
 function normalizePreferences(data) {
   if (!data || !Array.isArray(data.folders) || !data.bookmarks || typeof data.bookmarks !== "object") {
     throw new Error("Invalid preferences document");
@@ -63,9 +75,27 @@ function normalizePreferences(data) {
     folders: data.folders.map(normalizeFolder),
     bookmarks: data.bookmarks,
     customJournals: Array.isArray(data.customJournals) ? data.customJournals.map(normalizeJournal).filter(Boolean) : [],
+    folderCriteriaDefaults: normalizeFolderCriteriaDefaults(data.folderCriteriaDefaults),
     openAccessLookup: data.openAccessLookup === true,
     excludePaidArticles: data.excludePaidArticles === true
   };
+}
+
+function restoreDefaultFolderCriteria(folders, defaults, criteriaDefaults) {
+  const defaultsById = new Map(defaults.folders.map(folder => [folder.id, folder]));
+  const defaultsByName = new Map(defaults.folders.map(folder => [folder.name.toLowerCase(), folder]));
+  return folders.map(folder => {
+    const original = defaultsById.get(folder.id) ||
+      (folder.id.startsWith("default-") ? defaultsByName.get(folder.name.toLowerCase()) : null);
+    if (!original) return folder;
+    const savedCriteria = criteriaDefaults[folder.id] || criteriaDefaults[original.id];
+    return {
+      ...folder,
+      kind: "default",
+      ...folderCriteria(original),
+      ...(savedCriteria || {})
+    };
+  });
 }
 
 async function loadDefaultPreferences() {
@@ -80,6 +110,7 @@ async function restoreDefaultFolders() {
   const defaults = await loadDefaultPreferences();
   const userFolders = state.folders.filter(folder => folder.kind !== "default");
   state.folders = [...defaults.folders, ...userFolders];
+  state.folderCriteriaDefaults = {};
   active = state.folders[0]?.id || null;
   view = "folder";
   persist();
@@ -89,7 +120,7 @@ async function restoreDefaultFolders() {
 
 async function resetAllPreferences() {
   const defaults = await loadDefaultPreferences();
-  state = { folders: defaults.folders, bookmarks: {}, customJournals: [] };
+  state = { ...defaults, bookmarks: {}, folderCriteriaDefaults: {} };
   active = state.folders[0]?.id || null;
   view = "folder";
   persist();
@@ -112,14 +143,19 @@ async function initializeState() {
     try {
       state = normalizePreferences(stored);
       // Older preference files did not identify built-in folders. Match the
-      // current defaults by their stable IDs or names during migration.
+      // current defaults by their stable IDs during migration.
       const defaults = await loadDefaultPreferences();
-      const defaultNames = new Set(defaults.folders.map(f => f.name.toLowerCase()));
+      const defaultIds = new Set(defaults.folders.map(f => f.id));
       state.folders.forEach(folder => {
-        if (folder.id.startsWith("default-") || defaultNames.has(folder.name.toLowerCase())) {
+        if (folder.id.startsWith("default-") || defaultIds.has(folder.id)) {
           folder.kind = "default";
         }
       });
+      state.folders = restoreDefaultFolderCriteria(
+        state.folders,
+        defaults,
+        state.folderCriteriaDefaults
+      );
       persist(); // Writes migrated legacy data using the current key and schema.
       active = state.folders[0]?.id || null;
       return;
@@ -129,9 +165,7 @@ async function initializeState() {
   }
 
   try {
-    const response = await fetch("preferences.json", { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state = normalizePreferences(await response.json());
+    state = await loadDefaultPreferences();
   } catch (error) {
     console.warn("RadWatch could not load preferences.json; using built-in defaults.", error);
     state = normalizePreferences({ folders: [{ ...defaultFolder(), id: "default-neuroradiology", kind: "default" }], bookmarks: {} });
@@ -148,6 +182,7 @@ function persist() {
       folders: state.folders,
       bookmarks: state.bookmarks,
       customJournals: state.customJournals || [],
+      folderCriteriaDefaults: state.folderCriteriaDefaults || {},
       openAccessLookup: state.openAccessLookup === true,
       excludePaidArticles: state.excludePaidArticles === true
     }));
