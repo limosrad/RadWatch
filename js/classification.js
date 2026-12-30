@@ -147,11 +147,6 @@ function classify(article) {
   if (/\b(reply to|letter to the editor|editorial|commentary|viewpoint|perspective|reflections?|counterpoint|point[-: ]|debate|future directions|a case for|conversation with|comments and reflections|best of ajr|lessons from|lessons to be learned|the future of|before the scan|the need for|is not an option|maybe .{0,50}not extinct|evaluating the impact|optimizing human|structured mri reporting|new frontier|clinical readiness|two clinical scenarios|responsibility|jury remains out|operationalizing|radiologist's clinical role|cost sharing|supporting the shift|not see|bureaucracy|financial freedom|crossing borders|applying behavioral science|performing follow-up imaging|importance of controlling|using artificial intelligence to build|what to tell patients|no extra scan|embracing artificial intelligence|prognostic biomarkers|opportunistic screening|confidence to uncertainty)\b/.test(title) ||
       /^response to\b/.test(title) ||
       /\b(what is|what does|what can|what changes|how to|should i|why should|who will|when good|invisible in plain sight|negotiating the career|should we)\b/.test(title) ||
-      /^the role of\b/.test(title) ||
-      (/^beyond\b/.test(title) && !researchTitle) ||
-      /^managing\b/.test(title) ||
-      /^accelerating\b/.test(title) ||
-      /\bbi-rads v\d{4}\b/.test(title) ||
       /\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}:/i.test(title) ||
       (/\?$/.test(title) && !researchTitle)) {
     return "Editorial / Commentary";
